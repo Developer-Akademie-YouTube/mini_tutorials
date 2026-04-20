@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0c29;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(160deg, #6c63ff, #e040fb);
+            border-radius: 6px;
+            border: 2px solid #0f0c29;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(160deg, #e040fb, #6c63ff);
+        }
+
+        body {
+            background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+            height: 200vh;
+            margin: 0;
+        }
+
+        * {
+            cursor: none;
+        }
+
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #6c63ff, #e040fb);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            transition: transform 0.15s ease;
+            z-index: 9999;
+        }
+
+        #cursor.clicked {
+            transform: scale(0.6);
+        }
+
+        #cursor {
+            width: 30px;
+            height: 30px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor::before,
+        #cursor::after {
+            content: '';
+            position: absolute;
+            background: linear-gradient(135deg, #6c63ff, #e040fb);
+            border-radius: 2px;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        /* horizontale Linie */
+        #cursor::before {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+
+        /* vertikale Linie */
+        #cursor::after {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        #cursor.clicked::before,
+        #cursor.clicked::after {
+            transform: translateY(-50%) scaleX(0.5);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        document.addEventListener('mousedown', () => cursor.classList.add('clicked'));
+        document.addEventListener('mouseup', () => cursor.classList.remove('clicked'));
+    </script>
+</body>
+
+</html>
